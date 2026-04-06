@@ -1,0 +1,99 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manajemen Stok Toko Shopee</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="hero-card">
+        <div>
+          <p class="eyebrow">Aplikasi Stok Shopee</p>
+          <h1>Manajemen Stok & Transaksi</h1>
+          <p>Kelola produk, penjualan, restock, dan riwayat transaksi dengan tampilan sederhana namun profesional.</p>
+        </div>
+        <div class="hero-status">
+          <span>Responsive</span>
+          <span>CRUD Produk</span>
+          <span>Notifikasi Stok</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="panel">
+      <h2>Tambah / Perbarui Produk</h2>
+      <div class="form-row">
+        <label for="nama">Nama Produk</label>
+        <input type="text" id="nama" placeholder="Nama produk" />
+      </div>
+      <div class="form-row form-grid">
+        <div>
+          <label for="stok">Stok Awal</label>
+          <input type="number" id="stok" min="0" value="0" />
+        </div>
+        <div>
+          <label for="minStok">Stok Minimum</label>
+          <input type="number" id="minStok" min="0" value="5" />
+        </div>
+      </div>
+      <div class="form-actions">
+        <button id="btnSimpan" onclick="simpanProduk()">Simpan Produk</button>
+        <button id="btnBatal" class="secondary" onclick="resetForm()" hidden>Batal</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Notifikasi Stok Minimum</h2>
+      <div id="notifikasi" class="notice"></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-header">
+        <div>
+          <h2>Daftar Produk</h2>
+          <p class="subtext">Lihat status stok dan kelola penjualan atau restock setiap produk.</p>
+        </div>
+        <button class="secondary" onclick="resetData()">Reset Semua Data</button>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Produk</th>
+              <th>Stok</th>
+              <th>Min Stok</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="produkTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Riwayat Transaksi</h2>
+      <div class="subtext">Riwayat menunjukkan setiap penjualan dan restock secara kronologis.</div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Waktu</th>
+              <th>Produk</th>
+              <th>Jenis</th>
+              <th>Jumlah</th>
+              <th>Sisa Stok</th>
+            </tr>
+          </thead>
+          <tbody id="historyTable"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
